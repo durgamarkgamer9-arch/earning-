@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#078acb">
+  <title>मेरा ऐप</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #eef5f8;
+      font-family: Arial, "Noto Sans Devanagari", sans-serif; color: #263746;
+    }
+    .app {
+      width: 100%; max-width: 430px; min-height: 100vh; margin: auto;
+      background: #fff; display: flex; flex-direction: column;
+      box-shadow: 0 0 25px rgba(0,0,0,.07);
+    }
+    header {
+      height: 66px; padding: 0 18px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid #f0f2f4;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .logo {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border-radius: 12px; background: #078acb; color: white; font-size: 20px;
+    }
+    .header-btn {
+      border: 0; background: #edf8fd; border-radius: 50%;
+      width: 40px; height: 40px; font-size: 19px; cursor: pointer;
+    }
+    .intro { padding: 23px 20px 18px; }
+    .intro small { color: #078acb; font-weight: bold; }
+    .intro h1 { margin: 7px 0; font-size: 22px; }
+    .intro p { margin: 0; color: #84929d; font-size: 13px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; padding: 8px 16px 20px;
+    }
+    .item {
+      min-height: 118px; border: 1px solid #edf1f4; border-radius: 13px;
+      background: #fbfdfe; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; color: #425767; transition: .15s;
+    }
+    .item:active { transform: scale(.97); background: #eff9ff; }
+    .item .icon {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      border-radius: 50%; background: #e5f6ff; color: #078acb; font-size: 25px;
+    }
+    .item strong { font-size: 12px; font-weight: 600; }
+    .message {
+      margin: 0 16px 18px; padding: 14px; border-radius: 12px;
+      background: #f1f9fd; display: flex; gap: 12px; align-items: center;
+      min-height: 72px;
+    }
+    .message .bubble {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #dff3fd; display: grid; place-items: center; font-size: 20px;
+    }
+    .message strong { font-size: 13px; }
+    .message p { margin: 4px 0 0; color: #82919c; font-size: 11px; line-height: 1.5; }
+    .chat {
+      position: fixed; right: max(22px, calc((100vw - 430px)/2 + 18px));
+      bottom: 85px; border: 0; border-radius: 50%; width: 56px; height: 56px;
+      background: #ffcf43; box-shadow: 0 4px 12px #0002; font-size: 22px; cursor: pointer;
+    }
+    nav {
+      margin-top: auto; border-top: 1px solid #edf0f2; display: flex;
+      justify-content: space-around; padding: 10px 4px 13px; background: #fff;
+    }
+    nav button {
+      border: 0; background: transparent; color: #87949e; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 10px; min-width: 55px;
+    }
+    nav button span { font-size: 21px; }
+    nav button.active { color: #078acb; font-weight: bold; }
+    #toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 15px);
+      background: #263746; color: white; border-radius: 22px; padding: 10px 16px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: .2s;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 600px) {
+      body { padding: 20px 0; }
+      .app { min-height: calc(100vh - 40px); border-radius: 20px; overflow: hidden; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><span class="logo">A</span><span>मेरा ऐप</span></div>
+      <button class="header-btn" id="profile" aria-label="प्रोफाइल">👤</button>
+    </header>
+
+    <section class="intro">
+      <small>नमस्ते! 👋</small>
+      <h1>आपका स्वागत है</h1>
+      <p>शुरू करने के लिए नीचे कोई सेवा चुनें।</p>
+    </section>
+
+    <section class="grid">
+      <button class="item" data-title="मेरी प्रोफाइल" data-icon="👤">
+        <span class="icon">👤</span><strong>मेरी प्रोफाइल</strong>
+      </button>
+      <button class="item" data-title="बुकिंग" data-icon="📖">
+        <span class="icon">📖</span><strong>बुकिंग</strong>
+      </button>
+      <button class="item" data-title="सहायता" data-icon="🎧">
+        <span class="icon">🎧</span><strong>सहायता</strong>
+      </button>
+      <button class="item" data-title="ध्यान" data-icon="🧘">
+        <span class="icon">🧘</span><strong>ध्यान</strong>
+      </button>
+      <button class="item" data-title="समूह" data-icon="👥">
+        <span class="icon">👥</span><strong>समूह</strong>
+      </button>
+      <button class="item" data-title="सेटिंग" data-icon="⚙️">
+        <span class="icon">⚙️</span><strong>सेटिंग</strong>
+      </button>
+    </section>
+
+    <section class="message" aria-live="polite">
+      <span class="bubble" id="panelIcon">✨</span>
+      <div><strong id="panelTitle">डैशबोर्ड तैयार है</strong>
+        <p id="panelText">किसी भी विकल्प पर टैप करें। चुना हुआ विकल्प यहाँ दिखाई देगा।</p>
+      </div>
+    </section>
+
+    <button class="chat" id="chat" aria-label="चैट">💬</button>
+
+    <nav>
+      <button class="active" data-tab="होम"><span>⌂</span>होम</button>
+      <button data-tab="सेवाएँ"><span>▦</span>सेवाएँ</button>
+      <button data-tab="पसंदीदा"><span>♡</span>पसंदीदा</button>
+      <button data-tab="समूह"><span>♧</span>समूह</button>
+      <button data-tab="प्रोफाइल"><span>♙</span>प्रोफाइल</button>
+    </nav>
+  </main>
+  <div id="toast" role="status"></div>
+
+  <script>
+    const panelIcon = document.getElementById("panelIcon");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelText = document.getElementById("panelText");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    document.querySelectorAll(".item").forEach(button => {
+      button.addEventListener("click", () => {
+        panelIcon.textContent = button.dataset.icon;
+        panelTitle.textContent = button.dataset.title;
+        panelText.textContent = button.dataset.title + " विकल्प चुना गया है। इसके अंदर का असली काम आपकी जरूरत के अनुसार जोड़ा जा सकता है।";
+      });
+    });
+
+    document.querySelectorAll("nav button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        showToast(button.dataset.tab + " चुना गया");
+      });
+    });
+
+    document.getElementById("profile").addEventListener("click", () => showToast("प्रोफाइल बटन दबाया गया"));
+    document.getElementById("chat").addEventListener("click", () => showToast("चैट सुविधा बाद में जोड़ी जाएगी"));
+  </script>
+</body>
+</html>
